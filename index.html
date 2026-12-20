@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>OurKin</title>
+<meta property="og:title" content="OurKin">
+<meta property="og:description" content="The app to find compatriots in your city.">
+<script>
+  // O QR do convite: cada celular vai direto para a sua loja.
+  // playOn = true quando o app estiver aberto a todos no Google Play.
+  var playOn = false;
+  var ios = 'https://apps.apple.com/app/id6836992199';
+  var play = 'https://play.google.com/store/apps/details?id=com.imigrantes.app';
+  var ua = navigator.userAgent;
+  var android = /Android/i.test(ua);
+  // O iPad se apresenta como Mac: o toque diferencia.
+  var apple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  if (apple) location.replace(ios);
+  else if (android && playOn) location.replace(play);
+</script>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#000;color:#F2F2F7;padding:24px;
+       font:16px/1.45 -apple-system,"Segoe UI",Roboto,system-ui,sans-serif;text-align:center}
+  main{max-width:360px;width:100%}
+  img{width:96px;height:96px;border-radius:22px}
+  h1{font-size:24px;margin:18px 0 6px}
+  p{color:#98989F;margin:0 0 24px}
+  [hidden]{display:none!important}
+  a{display:block;height:54px;line-height:54px;border-radius:999px;text-decoration:none;font-weight:600;margin-bottom:12px;
+    background:#303034;color:#F2F2F7}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="">
+  <h1 id="t">OurKin</h1>
+  <p id="d">The app to find compatriots in your city.</p>
+  <a id="i" href="https://apps.apple.com/app/id6836992199">App Store</a>
+  <a id="g" href="https://play.google.com/store/apps/details?id=com.imigrantes.app" hidden>Google Play</a>
+</main>
+<script>
+  var texts = {
+    en: ['The app to find compatriots in your city.', 'Coming soon to Android', 'OurKin is already on the App Store for iPhone.'],
+    pt: ['O app para encontrar compatriotas na sua cidade.', 'Em breve no Android', 'O OurKin já está na App Store, para iPhone.'],
+    fr: ['L’app pour trouver des compatriotes dans ta ville.', 'Bientôt sur Android', 'OurKin est déjà sur l’App Store, pour iPhone.'],
+    es: ['La app para encontrar compatriotas en tu ciudad.', 'Pronto en Android', 'OurKin ya está en la App Store, para iPhone.'],
+    hi: ['अपने शहर में अपने देश के लोगों को खोजने का ऐप।', 'Android पर जल्द आ रहा है', 'OurKin iPhone के लिए App Store पर आ चुका है।']
+  };
+  var lang = (navigator.language || 'en').slice(0, 2);
+  var t = texts[lang] || texts.en;
+  document.documentElement.lang = texts[lang] ? lang : 'en';
+  function id(x) { return document.getElementById(x); }
+  id('d').textContent = t[0];
+  id('g').hidden = !playOn;
+  if (android && !playOn) {
+    id('t').textContent = t[1];
+    id('d').textContent = t[2];
+    id('i').hidden = true;
+  }
+</script>
+</body>
+</html>
